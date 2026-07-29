@@ -1,0 +1,226 @@
+.settings-layout {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2800;
+  background-color: #f8fafc; /* Slightly darker than surface for contrast */
+  display: flex;
+  justify-content: center;
+  padding: 4rem 2rem;
+  overflow-y: auto;
+  font-family: var(--font-family);
+}
+
+.settings-container {
+  width: 100%;
+  max-width: 900px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 2.5rem 3rem;
+  border-bottom: 1px solid var(--color-border);
+  background: #fdfdfd;
+}
+
+.settings-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.settings-header p {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.settings-content {
+  display: flex;
+  min-height: 500px;
+}
+
+/* Sidebar Navigation */
+.settings-sidebar {
+  width: 240px;
+  background: #fdfdfd;
+  border-right: 1px solid var(--color-border);
+  padding: 2rem 1.5rem;
+}
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.settings-nav-item:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.settings-nav-item.active {
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Main Content Area */
+.settings-main {
+  flex: 1;
+  padding: 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  overflow-y: auto;
+}
+
+.settings-section.hidden {
+  display: none;
+}
+
+.section-title {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* Setting Cards */
+.setting-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.setting-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.setting-info {
+  flex: 1;
+  padding-right: 2rem;
+}
+
+.setting-info h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.setting-info p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* Modern Switch */
+.modern-switch {
+  width: 44px;
+  height: 24px;
+  background-color: #cbd5e1;
+  border-radius: 24px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.modern-switch.active {
+  background-color: var(--color-primary);
+}
+
+.switch-knob {
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.modern-switch.active .switch-knob {
+  transform: translateX(20px);
+}
+
+/* Danger Button */
+.btn-danger {
+  background-color: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fca5a5;
+  box-shadow: none;
+}
+
+.btn-danger:hover {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-color: #f87171;
+  transform: translateY(-2px);
+}
+
+.danger-zone .setting-info h3 {
+  color: #ef4444;
+}
+
+@media (max-width: 768px) {
+  .settings-content {
+    flex-direction: column;
+  }
+  
+  .settings-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.5rem;
+  }
+  
+  .settings-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  
+  .settings-nav-item {
+    white-space: nowrap;
+    width: auto;
+  }
+  
+  .settings-main {
+    padding: 1.5rem;
+  }
+}

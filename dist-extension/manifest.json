@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Guard",
+  "version": "1.0.0",
+  "description": "A premium productivity extension to block distracting websites and manage focus time.",
+  "action": {
+    "default_popup": "extension-popup.html"
+  },
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/sync.js-loader-Da-HZP73.js"
+      ],
+      "matches": [
+        "http://localhost:5173/*",
+        "http://127.0.0.1:5173/*",
+        "https://*.focusguard.com/*"
+      ]
+    },
+    {
+      "js": [
+        "assets/index.js-loader-DBShvwNV.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "options_ui": {
+    "page": "index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting",
+    "idle",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "http://127.0.0.1:5173/*",
+        "http://localhost:5173/*",
+        "https://*.focusguard.com/*"
+      ],
+      "resources": [
+        "assets/storage-HjwhjQV-.js",
+        "assets/sync.js-ClMjQb79.js"
+      ],
+      "use_dynamic_url": false
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "assets/storage-HjwhjQV-.js",
+        "assets/index.js-BZMC95eV.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}

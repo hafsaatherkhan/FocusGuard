@@ -1,0 +1,270 @@
+.quotes-layout {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2700;
+  background-color: var(--color-bg);
+  display: flex;
+  justify-content: center;
+  padding: 3rem 2rem;
+  overflow-y: auto;
+  font-family: var(--font-family);
+}
+
+.quotes-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.quotes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.quotes-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.quotes-header p {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+.quotes-content {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2.5rem;
+}
+
+/* Left Column: List */
+.quotes-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.quotes-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quotes-toolbar h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.add-quote-btn {
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.quote-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quote-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #cbd5e1;
+}
+
+.quote-card.active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-sm);
+}
+
+.quote-text {
+  font-size: 1.05rem;
+  color: var(--color-text);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.quote-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.quote-author {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.quote-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--color-text-secondary);
+  transition: all 0.2s;
+}
+
+.icon-btn:hover {
+  background: var(--color-bg);
+}
+
+.icon-btn.favorite:hover,
+.quote-card:has(.favorite svg[fill="currentColor"]) .favorite {
+  color: #ef4444;
+}
+
+.icon-btn.delete:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Right Column: Preview Panel */
+.quotes-preview-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-backdrop {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.preview-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.preview-icon {
+  margin-bottom: 1rem;
+  background: rgba(37,99,235,0.1);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.preview-quote-box {
+  position: relative;
+  background: linear-gradient(to right, rgba(241, 245, 249, 0.5), rgba(248, 250, 252, 0.8), rgba(241, 245, 249, 0.5));
+  padding: 2rem 1.5rem;
+  border-radius: 12px;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.quote-icon-bg {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: var(--color-border);
+  opacity: 0.3;
+}
+
+.preview-quote-text {
+  position: relative;
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  z-index: 1;
+}
+
+.preview-quote-author {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.preview-btn-mock {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .quotes-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .quotes-preview-section {
+    order: -1;
+    min-height: 400px;
+  }
+}

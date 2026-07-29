@@ -1,0 +1,212 @@
+.hero-section {
+  padding: 8rem 0 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, rgba(248,250,252,0) 70%);
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.hero-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hero-visuals {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.browser-mockup {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.browser-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.traffic-lights {
+  display: flex;
+  gap: 6px;
+  margin-right: 16px;
+}
+
+.traffic-lights span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.traffic-lights span:nth-child(1) { background-color: #ff5f56; }
+.traffic-lights span:nth-child(2) { background-color: #ffbd2e; }
+.traffic-lights span:nth-child(3) { background-color: #27c93f; }
+
+.address-bar {
+  flex: 1;
+  background: var(--color-surface);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 400px;
+  margin: 0 auto;
+  border: 1px solid var(--color-border);
+}
+
+.lock-icon { font-size: 10px; }
+
+.browser-content {
+  padding: 4rem 2rem;
+  background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 10px, #ffffff 10px, #ffffff 20px);
+}
+
+.blocked-screen {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 3rem;
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.blocked-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.blocked-screen h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.blocked-screen p {
+  margin-bottom: 2rem;
+}
+
+.quote-preview {
+  padding: 1.5rem;
+  background: #f1f5f9;
+  border-radius: 8px;
+  font-style: italic;
+  color: var(--color-text);
+  font-size: 1rem;
+  position: relative;
+}
+
+.quote-preview span {
+  display: block;
+  margin-top: 1rem;
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.floating-card {
+  position: absolute;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 10;
+  animation: float 6s ease-in-out infinite;
+}
+
+.stats-card {
+  bottom: -20px;
+  left: -40px;
+}
+
+.active-card {
+  top: 100px;
+  right: -40px;
+  animation-delay: -3s;
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-bg);
+  border-radius: 12px;
+}
+
+.card-content h4 {
+  font-size: 1.125rem;
+  margin-bottom: 2px;
+}
+
+.card-content p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@media (max-width: 768px) {
+  .hero-ctas { flex-direction: column; }
+  .floating-card { display: none; }
+  .title-large { font-size: 2.5rem; }
+}

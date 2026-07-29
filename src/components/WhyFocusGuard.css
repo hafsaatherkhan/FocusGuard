@@ -1,0 +1,18 @@
+.why-section {
+  text-align: center;
+}
+
+.why-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.why-content .title-section {
+  margin-bottom: 2rem;
+}
+
+.why-content .subtitle {
+  margin-bottom: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
